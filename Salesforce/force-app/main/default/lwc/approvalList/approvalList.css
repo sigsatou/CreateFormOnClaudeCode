@@ -1,0 +1,11 @@
+:host {
+    display: block;
+}
+
+.slds-box {
+    cursor: pointer;
+}
+
+.slds-box:hover {
+    background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}

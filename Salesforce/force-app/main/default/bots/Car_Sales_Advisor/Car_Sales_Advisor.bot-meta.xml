@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Bot xmlns="http://soap.sforce.com/2006/04/metadata">
+    <agentDSLEnabled>true</agentDSLEnabled>
+    <agentType>EinsteinServiceAgent</agentType>
+    <botMlDomain>
+        <label>自動車セールスアドバイザー</label>
+        <name>Car_Sales_Advisor</name>
+    </botMlDomain>
+    <botSource>None</botSource>
+    <botUser>salestestagent@00dgl00000mdosr212090759.ext</botUser>
+    <description>自動車販売の商談を成功に導くためのアドバイスを提供するAIエージェント</description>
+    <label>自動車セールスアドバイザー</label>
+    <logPrivateConversationData>false</logPrivateConversationData>
+    <richContentEnabled>true</richContentEnabled>
+    <sessionTimeout>0</sessionTimeout>
+    <type>ExternalCopilot</type>
+</Bot>

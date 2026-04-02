@@ -1,0 +1,9 @@
+.status-incomplete {
+    --sds-c-icon-color-foreground-default: #b0adab;
+}
+.status-error {
+    --sds-c-icon-color-foreground-default: #ea001e;
+}
+.status-complete {
+    --sds-c-icon-color-foreground-default: #2e844a;
+}

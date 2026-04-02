@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Application__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <externalId>false</externalId>
+    <label>申請書</label>
+    <referenceTo>Application__c</referenceTo>
+    <relationshipLabel>車両</relationshipLabel>
+    <relationshipName>Vehicles</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

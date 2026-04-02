@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <activeVersionIdentifier>Cyfn+8QxRyYf5jvT8SutL97AJ9amLobN5UvjoZPwe60=_1</activeVersionIdentifier>
+    <developerName>FlexTemplateSample</developerName>
+    <masterLabel>FlexTemplateSample</masterLabel>
+    <templateVersions>
+        <content>sampleFreeTextでLLMに問い合わせします
+
+{!$Input:sampleFreeText}
+
+</content>
+        <inputs>
+            <apiName>sampleFreeText</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>sampleFreeText</masterLabel>
+            <referenceName>Input:sampleFreeText</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>Cyfn+8QxRyYf5jvT8SutL97AJ9amLobN5UvjoZPwe60=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

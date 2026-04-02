@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BidEngineerAssignment__c</fullName>
+    <externalId>false</externalId>
+    <label>配置予定技術者</label>
+    <referenceTo>BidEngineerAssignment__c</referenceTo>
+    <relationshipLabel>技術者工事経験</relationshipLabel>
+    <relationshipName>BidEngineerExperiences</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

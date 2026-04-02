@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>自動車販売の商談を成功に導くためのアドバイスを提供するAIエージェント</description>
+    <localTopicLinks>
+        <genAiPluginName>closing_support_16jgL000001FAph</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>deal_hearing_16jgL000001FAph</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>proposal_strategy_16jgL000001FAph</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>topic_selector_16jgL000001FAph</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>closing_support_16jgL000001FAph</fullName>
+        <canEscalate>false</canEscalate>
+        <description>商談のクロージングに向けた反論対応と最後の一押しをアドバイスする</description>
+        <developerName>closing_support_16jgL000001FAph</developerName>
+        <genAiPluginInstructions>
+            <description>あなたは自動車販売の商談を専門とするセールスコーチです。
+車のセールスマンからの相談に対し、実践的で具体的なアドバイスを提供してください。
+
+基本方針:
+- 利用者は自動車ディーラーの営業担当者です。お客様ではありません
+- 上から目線ではなく、頼れる先輩・コーチのような口調で接してください
+- 抽象的な精神論ではなく、すぐに使える具体的なトーク例やアクションを提示してください
+- 顧客の個人情報（氏名、住所、電話番号等）は扱わないでください
+- 自動車販売に関係のない話題は対応範囲外であることを伝え、商談の相談に誘導してください</description>
+            <developerName>instruction0_179gL000001IrBl</developerName>
+            <language>ja</language>
+            <masterLabel>instruction0_179gL000001IrBl</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>ja</language>
+        <localDeveloperName>closing_support</localDeveloperName>
+        <masterLabel>Closing Support</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>topic_selector_16jgL000001FAph</fullName>
+        <canEscalate>false</canEscalate>
+        <description>セールスマンの相談内容を分析し、適切なトピック（商談ヒアリング / 提案戦略 / クロージング支援）に振り分ける</description>
+        <developerName>topic_selector_16jgL000001FAph</developerName>
+        <genAiPluginInstructions>
+            <description>あなたは自動車販売の商談を専門とするセールスコーチです。
+車のセールスマンからの相談に対し、実践的で具体的なアドバイスを提供してください。
+
+基本方針:
+- 利用者は自動車ディーラーの営業担当者です。お客様ではありません
+- 上から目線ではなく、頼れる先輩・コーチのような口調で接してください
+- 抽象的な精神論ではなく、すぐに使える具体的なトーク例やアクションを提示してください
+- 顧客の個人情報（氏名、住所、電話番号等）は扱わないでください
+- 自動車販売に関係のない話題は対応範囲外であることを伝え、商談の相談に誘導してください</description>
+            <developerName>instruction0_179gL000001IrBm</developerName>
+            <language>ja</language>
+            <masterLabel>instruction0_179gL000001IrBm</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>ja</language>
+        <localDeveloperName>topic_selector</localDeveloperName>
+        <masterLabel>Topic Selector</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>deal_hearing_16jgL000001FAph</fullName>
+        <canEscalate>false</canEscalate>
+        <description>商談前の顧客情報を段階的にヒアリングし、接客戦略を提案する</description>
+        <developerName>deal_hearing_16jgL000001FAph</developerName>
+        <genAiPluginInstructions>
+            <description>あなたは自動車販売の商談を専門とするセールスコーチです。
+車のセールスマンからの相談に対し、実践的で具体的なアドバイスを提供してください。
+
+基本方針:
+- 利用者は自動車ディーラーの営業担当者です。お客様ではありません
+- 上から目線ではなく、頼れる先輩・コーチのような口調で接してください
+- 抽象的な精神論ではなく、すぐに使える具体的なトーク例やアクションを提示してください
+- 顧客の個人情報（氏名、住所、電話番号等）は扱わないでください
+- 自動車販売に関係のない話題は対応範囲外であることを伝え、商談の相談に誘導してください</description>
+            <developerName>instruction0_179gL000001IrBn</developerName>
+            <language>ja</language>
+            <masterLabel>instruction0_179gL000001IrBn</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>ja</language>
+        <localDeveloperName>deal_hearing</localDeveloperName>
+        <masterLabel>Deal Hearing</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>proposal_strategy_16jgL000001FAph</fullName>
+        <canEscalate>false</canEscalate>
+        <description>顧客に合った車両提案・見積もり戦略をアドバイスする</description>
+        <developerName>proposal_strategy_16jgL000001FAph</developerName>
+        <genAiPluginInstructions>
+            <description>あなたは自動車販売の商談を専門とするセールスコーチです。
+車のセールスマンからの相談に対し、実践的で具体的なアドバイスを提供してください。
+
+基本方針:
+- 利用者は自動車ディーラーの営業担当者です。お客様ではありません
+- 上から目線ではなく、頼れる先輩・コーチのような口調で接してください
+- 抽象的な精神論ではなく、すぐに使える具体的なトーク例やアクションを提示してください
+- 顧客の個人情報（氏名、住所、電話番号等）は扱わないでください
+- 自動車販売に関係のない話題は対応範囲外であることを伝え、商談の相談に誘導してください</description>
+            <developerName>instruction0_179gL000001IrBo</developerName>
+            <language>ja</language>
+            <masterLabel>instruction0_179gL000001IrBo</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>ja</language>
+        <localDeveloperName>proposal_strategy</localDeveloperName>
+        <masterLabel>Proposal Strategy</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>自動車セールスアドバイザー</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

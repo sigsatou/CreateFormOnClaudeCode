@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>技術者工事経験</label>
+    <nameField>
+        <displayFormat>BEE-{00000}</displayFormat>
+        <label>技術者工事経験番号</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>技術者工事経験</pluralLabel>
+    <sharingModel>ControlledByParent</sharingModel>
+</CustomObject>

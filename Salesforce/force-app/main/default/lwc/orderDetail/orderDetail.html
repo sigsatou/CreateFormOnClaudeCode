@@ -1,0 +1,177 @@
+<template>
+    <lightning-card>
+        <div slot="title">
+            <lightning-button-icon icon-name="utility:back" alternative-text="戻る" onclick={handleBack} class="slds-m-right_small"></lightning-button-icon>
+            受注詳細
+        </div>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="読み込み中"></lightning-spinner>
+        </template>
+
+        <template if:true={hasDetail}>
+            <div class="slds-p-horizontal_medium">
+                <div class="slds-grid slds-wrap slds-m-bottom_medium">
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <dl>
+                            <dt class="slds-text-title_caps">受注番号</dt>
+                            <dd class="slds-text-body_regular">{header.name}</dd>
+                        </dl>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <dl>
+                            <dt class="slds-text-title_caps">ステータス</dt>
+                            <dd class="slds-text-body_regular">{header.status}</dd>
+                        </dl>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <dl>
+                            <dt class="slds-text-title_caps">顧客</dt>
+                            <dd class="slds-text-body_regular">{header.accountName}</dd>
+                        </dl>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <dl>
+                            <dt class="slds-text-title_caps">受注日</dt>
+                            <dd class="slds-text-body_regular">{header.orderDate}</dd>
+                        </dl>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <dl>
+                            <dt class="slds-text-title_caps">納期希望日</dt>
+                            <dd class="slds-text-body_regular">{header.requestedDeliveryDate}</dd>
+                        </dl>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                        <dl>
+                            <dt class="slds-text-title_caps">合計金額</dt>
+                            <dd>
+                                <lightning-formatted-number value={formattedTotalAmount} format-style="currency" currency-code="JPY" minimum-fraction-digits="0"></lightning-formatted-number>
+                            </dd>
+                        </dl>
+                    </div>
+                    <template if:true={header.remarks}>
+                        <div class="slds-col slds-size_1-of-1 slds-p-around_x-small">
+                            <dl>
+                                <dt class="slds-text-title_caps">特記事項</dt>
+                                <dd class="slds-text-body_regular">{header.remarks}</dd>
+                            </dl>
+                        </div>
+                    </template>
+                    <template if:true={isChangeOrder}>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                            <dl>
+                                <dt class="slds-text-title_caps">変更種別</dt>
+                                <dd class="slds-text-body_regular">{header.changeType}</dd>
+                            </dl>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_x-small">
+                            <dl>
+                                <dt class="slds-text-title_caps">元受注</dt>
+                                <dd class="slds-text-body_regular">{header.originalOrderName}</dd>
+                            </dl>
+                        </div>
+                        <template if:true={header.changeReason}>
+                            <div class="slds-col slds-size_1-of-1 slds-p-around_x-small">
+                                <dl>
+                                    <dt class="slds-text-title_caps">変更理由</dt>
+                                    <dd class="slds-text-body_regular">{header.changeReason}</dd>
+                                </dl>
+                            </div>
+                        </template>
+                    </template>
+                </div>
+
+                <h3 class="slds-text-heading_small slds-m-bottom_small">受注明細</h3>
+                <template if:true={hasItems}>
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                        <thead>
+                            <tr>
+                                <th>商品</th>
+                                <th>数量</th>
+                                <th>単価</th>
+                                <th>金額</th>
+                                <th>発注単価</th>
+                                <th>発注納期</th>
+                                <th>納期承認</th>
+                                <th>アクション</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={items} for:item="item">
+                                <tr key={item.id}>
+                                    <td>{item.productName}</td>
+                                    <td>{item.quantity}</td>
+                                    <td>
+                                        <lightning-formatted-number value={item.unitPrice} format-style="currency" currency-code="JPY" minimum-fraction-digits="0"></lightning-formatted-number>
+                                    </td>
+                                    <td>
+                                        <lightning-formatted-number value={item.amount} format-style="currency" currency-code="JPY" minimum-fraction-digits="0"></lightning-formatted-number>
+                                    </td>
+                                    <td class={item.priceClass}>
+                                        <template if:true={item.purchaseUnitPrice}>
+                                            <lightning-formatted-number value={item.purchaseUnitPrice} format-style="currency" currency-code="JPY" minimum-fraction-digits="0"></lightning-formatted-number>
+                                        </template>
+                                        <template if:false={item.purchaseUnitPrice}>
+                                            <span class="slds-text-color_weak">-</span>
+                                        </template>
+                                    </td>
+                                    <td class={item.dateClass}>
+                                        <template if:true={item.purchaseDeliveryDate}>
+                                            {item.purchaseDeliveryDate}
+                                        </template>
+                                        <template if:false={item.purchaseDeliveryDate}>
+                                            <span class="slds-text-color_weak">-</span>
+                                        </template>
+                                    </td>
+                                    <td>{item.deliveryApproval}</td>
+                                    <td>
+                                        <template if:true={item.showApprovalButtons}>
+                                            <lightning-button label="OK" variant="success" data-id={item.id} data-response="OK" onclick={handleDeliveryResponse} class="slds-m-right_xx-small"></lightning-button>
+                                            <lightning-button label="NG" variant="destructive" data-id={item.id} data-response="NG" onclick={handleDeliveryResponse}></lightning-button>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+
+                <div class="slds-m-top_medium slds-text-align_right">
+                    <template if:true={isEditable}>
+                        <lightning-button label="編集" onclick={handleEdit} class="slds-m-right_x-small"></lightning-button>
+                    </template>
+                    <template if:true={canChange}>
+                        <lightning-button label="変更申請" onclick={handleChangeRequest} class="slds-m-right_x-small"></lightning-button>
+                    </template>
+                    <template if:true={canCancel}>
+                        <lightning-button label="キャンセル申請" variant="destructive" onclick={handleOpenCancelModal}></lightning-button>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </lightning-card>
+
+    <template if:true={showCancelModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-modal__title">キャンセル申請</h2>
+                </header>
+                <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-textarea
+                        label="キャンセル理由"
+                        value={cancelReason}
+                        onchange={handleCancelReasonChange}
+                        required
+                    ></lightning-textarea>
+                </div>
+                <footer class="slds-modal__footer">
+                    <lightning-button label="キャンセル" onclick={handleCloseCancelModal} class="slds-m-right_x-small"></lightning-button>
+                    <lightning-button label="申請" variant="brand" onclick={handleCancelRequest}></lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

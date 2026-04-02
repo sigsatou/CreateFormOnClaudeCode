@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Accounting Advisor Access</label>
+    <description>経理担当者向け：Sales &amp; Accounting Advisor AIエージェントへのアクセス権限</description>
+    <hasActivationRequired>false</hasActivationRequired>
+</PermissionSet>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPlannerBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>営業の販売戦略と経理の債権管理を支援するAIエージェント</description>
+    <localTopicLinks>
+        <genAiPluginName>accounting_16jgL000001FAg1</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>sales_16jgL000001FAg1</genAiPluginName>
+    </localTopicLinks>
+    <localTopicLinks>
+        <genAiPluginName>topic_selector_16jgL000001FAg1</genAiPluginName>
+    </localTopicLinks>
+    <localTopics>
+        <fullName>sales_16jgL000001FAg1</fullName>
+        <canEscalate>false</canEscalate>
+        <description>営業担当者の販売戦略を体系的にヒアリングし、整理・サマリーを提示する</description>
+        <developerName>sales_16jgL000001FAg1</developerName>
+        <genAiPluginInstructions>
+            <description>あなたは営業の販売戦略と経理の債権管理を専門とするアドバイザーです。
+利用者の入力内容を分析し、営業関連であればsalesトピック、経理関連であればaccountingトピックに振り分けてください。
+丁寧で分かりやすい日本語で対応してください。
+専門用語を避け、平易な表現を使ってください。
+機密情報（個人情報、具体的な取引金額等）を外部に送信しないでください。
+営業・経理以外の話題については、対応範囲外であることを伝え、営業または経理の相談に誘導してください。</description>
+            <developerName>instruction0_179gL000001Ir25</developerName>
+            <language>ja</language>
+            <masterLabel>instruction0_179gL000001Ir25</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>ja</language>
+        <localDeveloperName>sales</localDeveloperName>
+        <masterLabel>Sales</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>topic_selector_16jgL000001FAg1</fullName>
+        <canEscalate>false</canEscalate>
+        <description>ユーザーの入力内容を分析し、営業（sales）または経理（accounting）のトピックに振り分ける</description>
+        <developerName>topic_selector_16jgL000001FAg1</developerName>
+        <genAiPluginInstructions>
+            <description>あなたは営業の販売戦略と経理の債権管理を専門とするアドバイザーです。
+利用者の入力内容を分析し、営業関連であればsalesトピック、経理関連であればaccountingトピックに振り分けてください。
+丁寧で分かりやすい日本語で対応してください。
+専門用語を避け、平易な表現を使ってください。
+機密情報（個人情報、具体的な取引金額等）を外部に送信しないでください。
+営業・経理以外の話題については、対応範囲外であることを伝え、営業または経理の相談に誘導してください。</description>
+            <developerName>instruction0_179gL000001Ir26</developerName>
+            <language>ja</language>
+            <masterLabel>instruction0_179gL000001Ir26</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>ja</language>
+        <localDeveloperName>topic_selector</localDeveloperName>
+        <masterLabel>Topic Selector</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <localTopics>
+        <fullName>accounting_16jgL000001FAg1</fullName>
+        <canEscalate>false</canEscalate>
+        <description>経理担当者の債権管理について状況をヒアリングし、整理・アドバイスを提示する</description>
+        <developerName>accounting_16jgL000001FAg1</developerName>
+        <genAiPluginInstructions>
+            <description>あなたは営業の販売戦略と経理の債権管理を専門とするアドバイザーです。
+利用者の入力内容を分析し、営業関連であればsalesトピック、経理関連であればaccountingトピックに振り分けてください。
+丁寧で分かりやすい日本語で対応してください。
+専門用語を避け、平易な表現を使ってください。
+機密情報（個人情報、具体的な取引金額等）を外部に送信しないでください。
+営業・経理以外の話題については、対応範囲外であることを伝え、営業または経理の相談に誘導してください。</description>
+            <developerName>instruction0_179gL000001Ir27</developerName>
+            <language>ja</language>
+            <masterLabel>instruction0_179gL000001Ir27</masterLabel>
+            <sortOrder>1</sortOrder>
+        </genAiPluginInstructions>
+        <language>ja</language>
+        <localDeveloperName>accounting</localDeveloperName>
+        <masterLabel>Accounting</masterLabel>
+        <pluginType>Topic</pluginType>
+    </localTopics>
+    <masterLabel>営業・経理アドバイザー</masterLabel>
+    <plannerType>Atlas__ConcurrentMultiAgentOrchestration</plannerType>
+</GenAiPlannerBundle>

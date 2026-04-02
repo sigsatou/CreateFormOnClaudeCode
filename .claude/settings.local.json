@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sf project deploy start:*)",
+      "Bash(npx eslint:*)",
+      "Bash(npx sfdx-lwc-jest:*)",
+      "Bash(sf apex run test:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npx jest:*)",
+      "Bash(npm run lint:*)",
+      "WebSearch",
+      "WebFetch(domain:developer.salesforce.com)",
+      "Bash(sf org assign permset:*)",
+      "Bash(npm test:*)",
+      "Bash(sf agent publish:*)",
+      "Bash(sf agent validate authoring-bundle:*)",
+      "Bash(sf agent generate:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "playwright"
+  ]
+}

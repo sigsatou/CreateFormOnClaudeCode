@@ -1,0 +1,7 @@
+:host {
+    display: block;
+}
+
+.slds-text-color_error {
+    color: var(--slds-g-color-error-base-40, #ea001e);
+}

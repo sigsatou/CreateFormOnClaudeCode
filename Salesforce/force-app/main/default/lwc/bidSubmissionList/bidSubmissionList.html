@@ -1,0 +1,67 @@
+<template>
+    <template lwc:if={isListView}>
+        <lightning-card title="入札資料管理">
+            <div slot="actions">
+                <lightning-button label="新規作成" variant="brand" onclick={handleNewBidSubmission}
+                    icon-name="utility:add"></lightning-button>
+            </div>
+
+            <div class="slds-p-horizontal_medium slds-m-bottom_small">
+                <lightning-combobox label="ステータス" value={statusFilter} options={statusOptions}
+                    onchange={handleStatusFilterChange} variant="label-hidden"
+                    placeholder="ステータスで絞り込み"></lightning-combobox>
+            </div>
+
+            <template lwc:if={hasBidSubmissions}>
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                    <thead>
+                        <tr>
+                            <th scope="col">入札提出番号</th>
+                            <th scope="col">案件名</th>
+                            <th scope="col">提出者（会社名）</th>
+                            <th scope="col">JV区分</th>
+                            <th scope="col">提出日</th>
+                            <th scope="col">ステータス</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={bidSubmissions} for:item="sub">
+                            <tr key={sub.id} onclick={handleRowClick} data-id={sub.id}
+                                class="slds-hint-parent" style="cursor: pointer;">
+                                <td>{sub.name}</td>
+                                <td>{sub.projectName}</td>
+                                <td>{sub.companyName}</td>
+                                <td>{sub.jvType}</td>
+                                <td>
+                                    <lightning-formatted-date-time value={sub.submissionDate}
+                                        year="numeric" month="2-digit"
+                                        day="2-digit"></lightning-formatted-date-time>
+                                </td>
+                                <td>
+                                    <lightning-badge label={sub.status}></lightning-badge>
+                                </td>
+                                <td>
+                                    <lightning-button-icon icon-name="utility:delete"
+                                        alternative-text="削除" data-id={sub.id}
+                                        onclick={handleDelete}></lightning-button-icon>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+
+            <template lwc:else>
+                <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">
+                    入札提出データがありません
+                </div>
+            </template>
+        </lightning-card>
+    </template>
+
+    <template lwc:if={isEntryView}>
+        <c-bid-submission-entry bid-submission-id={selectedBidSubmissionId}
+            onback={handleBack}></c-bid-submission-entry>
+    </template>
+</template>

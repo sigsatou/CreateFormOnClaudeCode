@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableActivities>false</enableActivities>
+    <enableBulkApi>true</enableBulkApi>
+    <enableHistory>false</enableHistory>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>申請書</label>
+    <nameField>
+        <displayFormat>APP-{00000}</displayFormat>
+        <label>申請書番号</label>
+        <type>AutoNumber</type>
+    </nameField>
+    <pluralLabel>申請書</pluralLabel>
+    <sharingModel>Private</sharingModel>
+</CustomObject>

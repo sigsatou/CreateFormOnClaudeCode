@@ -1,0 +1,19 @@
+<template>
+    <div class="slds-form-element" aria-describedby={helpId}>
+        <label class="slds-form-element__label">
+            <template lwc:if={required}>
+                <abbr class="slds-required" title="必須">*</abbr>
+            </template>
+            {label}
+        </label>
+        <div class={controlClass}>
+            <slot></slot>
+        </div>
+        <template lwc:if={errorMessage}>
+            <div class="slds-form-element__help" role="alert">{errorMessage}</div>
+        </template>
+        <template lwc:if={helpText}>
+            <div class="slds-form-element__help slds-text-color_weak" id={helpId}>{helpText}</div>
+        </template>
+    </div>
+</template>

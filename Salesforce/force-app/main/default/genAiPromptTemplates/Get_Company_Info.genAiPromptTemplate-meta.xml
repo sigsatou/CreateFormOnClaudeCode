@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenAiPromptTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <developerName>Get_Company_Info</developerName>
+    <masterLabel>企業情報取得</masterLabel>
+    <overridable>false</overridable>
+    <templateVersions>
+        <content>あなたは企業調査のエキスパートです。
+以下の会社について、公開されている一般的な情報に基づいて企業情報を提供してください。
+
+会社名: {!$Input:companyName}
+
+以下の項目について情報を提供してください:
+
+1. 会社概要
+   - 正式名称
+   - 設立年（わかる場合）
+   - 本社所在地
+   - 従業員数（概算）
+   - 上場区分（東証プライム/スタンダード/グロース、非上場等）
+
+2. 事業内容
+   - 主要事業領域
+   - 事業セグメント
+
+3. 主要製品・サービス
+   - 代表的な製品やサービス名
+   - 市場での特徴
+
+4. 業界でのポジション
+   - 業界内での位置づけ
+   - 主な競合企業
+
+5. 特記事項
+   - 最近の注目すべき動向
+   - 強みや特徴
+
+情報が不明な場合は「情報なし」と明記してください。
+推測や不確実な情報には「※推定」を付記してください。
+回答は日本語で、箇条書き形式で簡潔にまとめてください。</content>
+        <inputs>
+            <apiName>companyName</apiName>
+            <definition>primitive://String</definition>
+            <masterLabel>会社名</masterLabel>
+            <referenceName>Input:companyName</referenceName>
+            <required>true</required>
+        </inputs>
+        <primaryModel>sfdc_ai__DefaultOpenAIGPT4OmniMini</primaryModel>
+        <status>Published</status>
+        <versionIdentifier>Cyfn+8QxRyYf5jvT8SutL97AJ9amLobN5UvjoZPwe60=_1</versionIdentifier>
+    </templateVersions>
+    <type>einstein_gpt__flex</type>
+    <visibility>Global</visibility>
+</GenAiPromptTemplate>

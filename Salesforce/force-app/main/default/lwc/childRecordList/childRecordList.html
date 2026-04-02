@@ -1,0 +1,55 @@
+<template>
+    <div class="slds-card">
+        <div class="slds-card__header slds-grid slds-grid_align-spread">
+            <h3 class="slds-text-heading_small">{title}</h3>
+            <template lwc:if={canAdd}>
+                <lightning-button label={addLabel}
+                                  icon-name="utility:add"
+                                  onclick={handleAdd}></lightning-button>
+            </template>
+        </div>
+        <div class="slds-card__body">
+            <template lwc:if={hasRecords}>
+                <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_fixed-layout">
+                    <thead>
+                        <tr>
+                            <template for:each={columns} for:item="col">
+                                <th key={col.fieldName} scope="col" style={col.style}>
+                                    {col.label}
+                                </th>
+                            </template>
+                            <th scope="col" style="width:100px;">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={records} for:item="record">
+                            <tr key={record.key}>
+                                <template for:each={columns} for:item="col">
+                                    <td key={col.fieldName}>
+                                        {record[col.fieldName]}
+                                    </td>
+                                </template>
+                                <td>
+                                    <lightning-button-icon icon-name="utility:edit"
+                                                           alternative-text="編集"
+                                                           data-key={record.key}
+                                                           onclick={handleEdit}
+                                                           class="slds-m-right_xx-small"></lightning-button-icon>
+                                    <lightning-button-icon icon-name="utility:delete"
+                                                           alternative-text="削除"
+                                                           data-key={record.key}
+                                                           onclick={handleRemove}></lightning-button-icon>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+            <template lwc:else>
+                <div class="slds-p-around_medium slds-text-align_center slds-text-color_weak">
+                    データがありません
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>BidSubmission__c</fullName>
+    <externalId>false</externalId>
+    <label>入札提出</label>
+    <referenceTo>BidSubmission__c</referenceTo>
+    <relationshipLabel>配置予定技術者</relationshipLabel>
+    <relationshipName>BidEngineerAssignments</relationshipName>
+    <relationshipOrder>1</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

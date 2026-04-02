@@ -1,0 +1,70 @@
+<template>
+    <template lwc:if={isListView}>
+        <lightning-card title="申請書一覧">
+            <div slot="actions">
+                <lightning-button label="新規作成"
+                                  icon-name="utility:add"
+                                  variant="brand"
+                                  onclick={handleNewClick}></lightning-button>
+            </div>
+
+            <div class="slds-p-horizontal_medium">
+                <div class="slds-m-bottom_medium">
+                    <lightning-combobox label="ステータス"
+                                        value={statusFilter}
+                                        options={statusOptions}
+                                        onchange={handleFilterChange}></lightning-combobox>
+                </div>
+
+                <template lwc:if={isLoading}>
+                    <lightning-spinner alternative-text="読み込み中"></lightning-spinner>
+                </template>
+
+                <template lwc:elseif={hasRecords}>
+                    <table class="slds-table slds-table_bordered slds-table_cell-buffer slds-table_fixed-layout">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width:12%;">番号</th>
+                                <th scope="col" style="width:25%;">申請者名称</th>
+                                <th scope="col" style="width:18%;">申請年月日</th>
+                                <th scope="col" style="width:20%;">宛先運輸局</th>
+                                <th scope="col" style="width:15%;">ステータス</th>
+                                <th scope="col" style="width:10%;"></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={applications} for:item="app">
+                                <tr key={app.id}>
+                                    <td>{app.name}</td>
+                                    <td>{app.applicantName}</td>
+                                    <td>{app.applicationDate}</td>
+                                    <td>{app.transportBureau}</td>
+                                    <td>
+                                        <lightning-badge label={app.status}></lightning-badge>
+                                    </td>
+                                    <td>
+                                        <lightning-button-icon icon-name="utility:edit"
+                                                               alternative-text="編集"
+                                                               data-id={app.id}
+                                                               onclick={handleRowClick}></lightning-button-icon>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </template>
+
+                <template lwc:else>
+                    <div class="slds-p-around_large slds-text-align_center slds-text-color_weak">
+                        申請書がありません
+                    </div>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+
+    <template lwc:if={isEntryView}>
+        <c-application-entry application-id={selectedApplicationId}
+            onback={handleBack}></c-application-entry>
+    </template>
+</template>

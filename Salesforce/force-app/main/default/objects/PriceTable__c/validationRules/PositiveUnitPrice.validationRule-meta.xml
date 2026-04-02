@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PositiveUnitPrice</fullName>
+    <active>true</active>
+    <errorConditionFormula>UnitPrice__c &lt;= 0</errorConditionFormula>
+    <errorDisplayField>UnitPrice__c</errorDisplayField>
+    <errorMessage>単価は0より大きい値を入力してください。</errorMessage>
+</ValidationRule>

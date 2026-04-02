@@ -1,0 +1,61 @@
+<template>
+    <template if:true={isListView}>
+        <lightning-card title="受注管理">
+            <div slot="actions">
+                <lightning-button label="新規受注" variant="brand" onclick={handleNewOrder}></lightning-button>
+            </div>
+            <div class="slds-p-horizontal_medium">
+                <div class="slds-m-bottom_medium">
+                    <lightning-combobox
+                        label="ステータス"
+                        value={statusFilter}
+                        options={statusOptions}
+                        onchange={handleStatusFilterChange}
+                        variant="label-hidden"
+                        placeholder="ステータスでフィルタ"
+                    ></lightning-combobox>
+                </div>
+
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="読み込み中"></lightning-spinner>
+                </template>
+
+                <template if:false={isLoading}>
+                    <template if:true={hasOrders}>
+                        <lightning-datatable
+                            key-field="id"
+                            data={orders}
+                            columns={columns}
+                            onrowaction={handleRowAction}
+                            hide-checkbox-column
+                        ></lightning-datatable>
+                        <div class="slds-m-top_small slds-text-body_small">
+                            表示件数: {orderCount}件
+                        </div>
+                    </template>
+                    <template if:false={hasOrders}>
+                        <div class="slds-illustration slds-illustration_small slds-p-vertical_large slds-text-align_center">
+                            <p class="slds-text-body_regular">受注データがありません</p>
+                            <p class="slds-text-body_small">新規受注ボタンから受注を作成してください</p>
+                        </div>
+                    </template>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+
+    <template if:true={isEntryView}>
+        <c-order-entry
+            order-id={selectedOrderId}
+            onback={handleBackToList}
+        ></c-order-entry>
+    </template>
+
+    <template if:true={isDetailView}>
+        <c-order-detail
+            order-id={selectedOrderId}
+            onback={handleBackToList}
+            onedit={handleEditOrder}
+        ></c-order-detail>
+    </template>
+</template>

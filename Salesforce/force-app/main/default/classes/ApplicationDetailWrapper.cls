@@ -1,0 +1,27 @@
+public class ApplicationDetailWrapper {
+    @AuraEnabled public ApplicationWrapper header;
+    @AuraEnabled public String applicantPostalCode;
+    @AuraEnabled public String applicantAddress;
+    @AuraEnabled public String applicantFurigana;
+    @AuraEnabled public String representativeName;
+    @AuraEnabled public String representativeFurigana;
+    @AuraEnabled public String contactName;
+    @AuraEnabled public String contactFurigana;
+    @AuraEnabled public String contactDepartment;
+    @AuraEnabled public String contactPhone;
+    @AuraEnabled public String contactFax;
+    @AuraEnabled public String contactEmail;
+    @AuraEnabled public String mainOfficeName;
+    @AuraEnabled public String mainOfficeAddress;
+    @AuraEnabled public String mainOfficePhone;
+    @AuraEnabled public String mainOfficeOwnership;
+    @AuraEnabled public Boolean mainOfficeSameAsApplicant;
+    @AuraEnabled public String personalLiabilityType;
+    @AuraEnabled public Decimal personalLiabilityAmount;
+    @AuraEnabled public String propertyLiabilityType;
+    @AuraEnabled public Decimal propertyLiabilityAmount;
+    @AuraEnabled public String transportTermsType;
+    @AuraEnabled public List<RouteWrapper> routes;
+    @AuraEnabled public List<OfficeWrapper> offices;
+    @AuraEnabled public List<VehicleWrapper> vehicles;
+}

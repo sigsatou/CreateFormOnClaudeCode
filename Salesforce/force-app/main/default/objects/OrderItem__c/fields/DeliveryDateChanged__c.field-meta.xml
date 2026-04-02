@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>DeliveryDateChanged__c</fullName>
+    <externalId>false</externalId>
+    <formula>AND(
+    NOT(ISBLANK(PurchaseDeliveryDate__c)),
+    PurchaseDeliveryDate__c != Order__r.RequestedDeliveryDate__c
+)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>納期変更フラグ</label>
+    <type>Checkbox</type>
+</CustomField>

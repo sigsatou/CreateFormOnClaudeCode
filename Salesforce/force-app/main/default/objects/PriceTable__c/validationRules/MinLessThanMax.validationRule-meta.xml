@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>MinLessThanMax</fullName>
+    <active>true</active>
+    <errorConditionFormula>MinQuantity__c &gt; MaxQuantity__c</errorConditionFormula>
+    <errorDisplayField>MinQuantity__c</errorDisplayField>
+    <errorMessage>最小数量は最大数量以下にしてください。</errorMessage>
+</ValidationRule>

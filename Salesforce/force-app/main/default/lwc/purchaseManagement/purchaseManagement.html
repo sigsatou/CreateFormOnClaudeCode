@@ -1,0 +1,105 @@
+<template>
+    <lightning-card title="購買管理">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="読み込み中"></lightning-spinner>
+        </template>
+
+        <template if:false={isLoading}>
+            <div class="slds-grid slds-p-horizontal_medium">
+                <div class="slds-col slds-size_1-of-3 slds-p-right_medium">
+                    <h3 class="slds-text-heading_small slds-m-bottom_small">対象受注一覧</h3>
+                    <template if:true={hasApprovedOrders}>
+                        <template for:each={approvedOrders} for:item="order">
+                            <div key={order.id}
+                                 class={order.rowClass}
+                                 onclick={handleOrderSelect}
+                                 data-id={order.id}>
+                                <p class="slds-text-body_regular"><strong>{order.name}</strong></p>
+                                <p class="slds-text-body_small">{order.accountName}</p>
+                                <p class="slds-text-body_small slds-text-color_weak">{order.status}</p>
+                            </div>
+                        </template>
+                    </template>
+                    <template if:false={hasApprovedOrders}>
+                        <p class="slds-text-body_small slds-p-around_medium">対象の受注はありません</p>
+                    </template>
+                </div>
+
+                <div class="slds-col slds-size_2-of-3">
+                    <template if:true={hasOrderItems}>
+                        <h3 class="slds-text-heading_small slds-m-bottom_small">
+                            受注: {selectedOrderName} / 希望納期: {selectedRequestedDeliveryDate}
+                        </h3>
+
+                        <table class="slds-table slds-table_bordered slds-table_cell-buffer">
+                            <thead>
+                                <tr>
+                                    <th>発注</th>
+                                    <th>商品</th>
+                                    <th>数量</th>
+                                    <th>単価</th>
+                                    <th>発注単価</th>
+                                    <th>発注納期</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={orderItems} for:item="item">
+                                    <tr key={item.id}>
+                                        <td>
+                                            <lightning-input
+                                                type="checkbox"
+                                                checked={item.isOrdered}
+                                                onchange={handleOrderedCheck}
+                                                data-id={item.id}
+                                                variant="label-hidden"
+                                            ></lightning-input>
+                                        </td>
+                                        <td>{item.productName}</td>
+                                        <td>{item.quantity}</td>
+                                        <td>
+                                            <lightning-formatted-number value={item.unitPrice} format-style="currency" currency-code="JPY" minimum-fraction-digits="0"></lightning-formatted-number>
+                                        </td>
+                                        <td class={item.priceClass}>
+                                            <lightning-input
+                                                type="number"
+                                                value={item.purchaseUnitPrice}
+                                                onchange={handlePurchasePriceChange}
+                                                data-id={item.id}
+                                                variant="label-hidden"
+                                            ></lightning-input>
+                                        </td>
+                                        <td class={item.dateClass}>
+                                            <lightning-input
+                                                type="date"
+                                                value={item.purchaseDeliveryDate}
+                                                onchange={handleDeliveryDateChange}
+                                                data-id={item.id}
+                                                variant="label-hidden"
+                                            ></lightning-input>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+
+                        <template if:true={hasDeliveryChanges}>
+                            <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-top_small" role="alert">
+                                <span class="slds-assistive-text">警告</span>
+                                <p>納期が希望日と異なる明細があります</p>
+                            </div>
+                        </template>
+
+                        <div class="slds-m-top_medium slds-text-align_right">
+                            <lightning-button label="保存" onclick={handleSaveItems} class="slds-m-right_x-small"></lightning-button>
+                            <lightning-button label="納期変更通知" onclick={handleNotifyDeliveryChange} class="slds-m-right_x-small" disabled={disableNotifyButton}></lightning-button>
+                            <lightning-button label="完了" variant="brand" onclick={handleComplete}></lightning-button>
+                        </div>
+                    </template>
+                    <template if:false={hasOrderItems}>
+                        <p class="slds-text-body_small slds-p-around_medium">受注を選択してください</p>
+                    </template>
+                </div>
+            </div>
+        </template>
+    </lightning-card>
+</template>

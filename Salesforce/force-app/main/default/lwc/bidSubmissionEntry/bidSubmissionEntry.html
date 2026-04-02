@@ -1,0 +1,245 @@
+<template>
+    <lightning-card title={cardTitle}>
+        <div slot="actions">
+            <lightning-button label="保存" onclick={handleSave} disabled={isSaving}
+                class="slds-m-right_x-small"></lightning-button>
+            <lightning-button label="Excel出力" onclick={handleExportExcel}
+                icon-name="utility:download" class="slds-m-right_x-small"></lightning-button>
+            <lightning-button label="戻る" onclick={handleBack}></lightning-button>
+        </div>
+
+        <template lwc:if={isLoading}>
+            <lightning-spinner alternative-text="読み込み中"></lightning-spinner>
+        </template>
+
+        <template lwc:else>
+            <div class="slds-p-horizontal_medium">
+                <!-- タブナビゲーション -->
+                <lightning-tabset>
+                    <lightning-tab label="基本情報" value="basic" onactive={handleTabChange}
+                        data-tab="basic">
+                        <div class="slds-p-around_small">
+                            <div class="slds-grid slds-wrap slds-gutters">
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                    <lightning-input type="text" label="提出者（会社名）"
+                                        value={companyName} onchange={handleCompanyNameChange}
+                                        required></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                    <lightning-input type="text" label="ふりがな"
+                                        value={companyFurigana}
+                                        onchange={handleCompanyFuriganaChange}></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2 slds-m-bottom_small">
+                                    <lightning-input type="text" label="案件名"
+                                        value={projectName} onchange={handleProjectNameChange}
+                                        required></lightning-input>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-m-bottom_small">
+                                    <lightning-combobox label="JV区分" value={jvType}
+                                        options={jvTypeOptions}
+                                        onchange={handleJvTypeChange}></lightning-combobox>
+                                </div>
+                                <div class="slds-col slds-size_1-of-4 slds-m-bottom_small">
+                                    <lightning-input type="date" label="提出日"
+                                        value={submissionDate}
+                                        onchange={handleSubmissionDateChange}></lightning-input>
+                                </div>
+                            </div>
+
+                            <!-- 会社施工実績 -->
+                            <div class="slds-m-top_medium">
+                                <div class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                    <h3 class="slds-text-heading_small">会社施工実績</h3>
+                                    <lightning-button label="行追加" icon-name="utility:add"
+                                        onclick={handleAddCompanyExperience}></lightning-button>
+                                </div>
+
+                                <table
+                                    class="slds-table slds-table_bordered slds-table_cell-buffer">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col" style="width: 50%;">工事名称</th>
+                                            <th scope="col" style="width: 30%;">発注者区分</th>
+                                            <th scope="col" style="width: 20%;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <template for:each={companyExperiences} for:item="ce">
+                                            <tr key={ce.key}>
+                                                <td>
+                                                    <lightning-input type="text"
+                                                        value={ce.constructionName}
+                                                        data-key={ce.key}
+                                                        data-field="constructionName"
+                                                        onchange={handleCompanyExperienceChange}
+                                                        variant="label-hidden"
+                                                        placeholder="工事名称"></lightning-input>
+                                                </td>
+                                                <td>
+                                                    <lightning-combobox value={ce.ordererType}
+                                                        options={ordererTypeOptions}
+                                                        data-key={ce.key}
+                                                        data-field="ordererType"
+                                                        onchange={handleCompanyExperienceChange}
+                                                        variant="label-hidden"
+                                                        placeholder="発注者区分"></lightning-combobox>
+                                                </td>
+                                                <td>
+                                                    <lightning-button-icon
+                                                        icon-name="utility:delete"
+                                                        alternative-text="削除" data-key={ce.key}
+                                                        onclick={handleRemoveCompanyExperience}></lightning-button-icon>
+                                                </td>
+                                            </tr>
+                                        </template>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </lightning-tab>
+
+                    <lightning-tab label="配置予定技術者" value="engineer"
+                        onactive={handleTabChange} data-tab="engineer">
+                        <div class="slds-p-around_small">
+                            <div class="slds-grid slds-grid_align-end slds-m-bottom_small">
+                                <lightning-button label="技術者追加" icon-name="utility:add"
+                                    onclick={handleAddEngineerAssignment}></lightning-button>
+                            </div>
+
+                            <template for:each={engineerAssignments} for:item="ea">
+                                <div key={ea.key}
+                                    class="slds-box slds-m-bottom_small slds-p-around_small">
+                                    <div
+                                        class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                                        <h3 class="slds-text-heading_small">技術者情報</h3>
+                                        <lightning-button-icon icon-name="utility:delete"
+                                            alternative-text="技術者を削除" data-key={ea.key}
+                                            onclick={handleRemoveEngineerAssignment}></lightning-button-icon>
+                                    </div>
+
+                                    <div class="slds-grid slds-wrap slds-gutters">
+                                        <div
+                                            class="slds-col slds-size_1-of-3 slds-m-bottom_small">
+                                            <lightning-input type="text" label="技術者氏名"
+                                                value={ea.engineerName} data-key={ea.key}
+                                                data-field="engineerName"
+                                                onchange={handleEngineerAssignmentChange}
+                                                required></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-3 slds-m-bottom_small">
+                                            <lightning-input type="text" label="ふりがな"
+                                                value={ea.engineerFurigana}
+                                                data-key={ea.key}
+                                                data-field="engineerFurigana"
+                                                onchange={handleEngineerAssignmentChange}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-3 slds-m-bottom_small">
+                                            <lightning-combobox label="資格有無"
+                                                value={ea.hasQualification}
+                                                options={qualificationOptions}
+                                                data-key={ea.key}
+                                                data-field="hasQualification"
+                                                onchange={handleEngineerAssignmentChange}></lightning-combobox>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-3 slds-m-bottom_small">
+                                            <lightning-input type="date" label="資格取得年月日"
+                                                value={ea.qualificationDate}
+                                                data-key={ea.key}
+                                                data-field="qualificationDate"
+                                                onchange={handleEngineerAssignmentChange}></lightning-input>
+                                        </div>
+                                        <div
+                                            class="slds-col slds-size_1-of-3 slds-m-bottom_small">
+                                            <lightning-input type="text" label="交付番号"
+                                                value={ea.certificateNumber}
+                                                data-key={ea.key}
+                                                data-field="certificateNumber"
+                                                onchange={handleEngineerAssignmentChange}></lightning-input>
+                                        </div>
+                                    </div>
+
+                                    <!-- 工事経験 -->
+                                    <div class="slds-m-top_small">
+                                        <div
+                                            class="slds-grid slds-grid_align-spread slds-m-bottom_x-small">
+                                            <h4 class="slds-text-body_regular slds-text-color_weak">工事経験</h4>
+                                            <lightning-button label="経験追加"
+                                                icon-name="utility:add" variant="base"
+                                                data-engineer-key={ea.key}
+                                                onclick={handleAddExperience}></lightning-button>
+                                        </div>
+
+                                        <template lwc:if={ea.experiences.length}>
+                                            <table
+                                                class="slds-table slds-table_bordered slds-table_cell-buffer">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">工事名称</th>
+                                                        <th scope="col">従事役職</th>
+                                                        <th scope="col">発注者区分</th>
+                                                        <th scope="col"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <template for:each={ea.experiences}
+                                                        for:item="exp">
+                                                        <tr key={exp.key}>
+                                                            <td>
+                                                                <lightning-input type="text"
+                                                                    value={exp.constructionName}
+                                                                    data-engineer-key={ea.key}
+                                                                    data-exp-key={exp.key}
+                                                                    data-field="constructionName"
+                                                                    onchange={handleExperienceChange}
+                                                                    variant="label-hidden"
+                                                                    placeholder="工事名称"></lightning-input>
+                                                            </td>
+                                                            <td>
+                                                                <lightning-combobox
+                                                                    value={exp.jobRole}
+                                                                    options={jobRoleOptions}
+                                                                    data-engineer-key={ea.key}
+                                                                    data-exp-key={exp.key}
+                                                                    data-field="jobRole"
+                                                                    onchange={handleExperienceChange}
+                                                                    variant="label-hidden"
+                                                                    placeholder="従事役職"></lightning-combobox>
+                                                            </td>
+                                                            <td>
+                                                                <lightning-combobox
+                                                                    value={exp.ordererType}
+                                                                    options={ordererTypeOptions}
+                                                                    data-engineer-key={ea.key}
+                                                                    data-exp-key={exp.key}
+                                                                    data-field="ordererType"
+                                                                    onchange={handleExperienceChange}
+                                                                    variant="label-hidden"
+                                                                    placeholder="発注者区分"></lightning-combobox>
+                                                            </td>
+                                                            <td>
+                                                                <lightning-button-icon
+                                                                    icon-name="utility:delete"
+                                                                    alternative-text="削除"
+                                                                    data-engineer-key={ea.key}
+                                                                    data-exp-key={exp.key}
+                                                                    onclick={handleRemoveExperience}></lightning-button-icon>
+                                                            </td>
+                                                        </tr>
+                                                    </template>
+                                                </tbody>
+                                            </table>
+                                        </template>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </lightning-tab>
+                </lightning-tabset>
+            </div>
+        </template>
+    </lightning-card>
+</template>

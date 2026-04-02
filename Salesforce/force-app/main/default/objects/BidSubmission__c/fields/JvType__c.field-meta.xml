@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>JvType__c</fullName>
+    <externalId>false</externalId>
+    <label>JV区分</label>
+    <required>false</required>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>単独</fullName>
+                <default>true</default>
+                <label>単独</label>
+            </value>
+            <value>
+                <fullName>代表者</fullName>
+                <default>false</default>
+                <label>代表者</label>
+            </value>
+            <value>
+                <fullName>構成員</fullName>
+                <default>false</default>
+                <label>構成員</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

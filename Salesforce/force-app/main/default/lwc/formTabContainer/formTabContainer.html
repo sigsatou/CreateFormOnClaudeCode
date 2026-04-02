@@ -1,0 +1,25 @@
+<template>
+    <div class="slds-tabs_default">
+        <ul class="slds-tabs_default__nav" role="tablist">
+            <template for:each={tabItems} for:item="tab">
+                <li key={tab.name} class={tab.liClass} role="presentation">
+                    <a class="slds-tabs_default__link"
+                       role="tab"
+                       data-name={tab.name}
+                       onclick={handleTabClick}
+                       aria-selected={tab.isActive}>
+                        <template lwc:if={tab.iconName}>
+                            <lightning-icon icon-name={tab.iconName}
+                                            size="x-small"
+                                            class={tab.iconClass}></lightning-icon>
+                        </template>
+                        <span class="slds-p-left_xx-small">{tab.label}</span>
+                    </a>
+                </li>
+            </template>
+        </ul>
+        <div class="slds-tabs_default__content slds-show" role="tabpanel">
+            <slot></slot>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <enableBulkApi>true</enableBulkApi>
+    <enableReports>true</enableReports>
+    <enableSearch>true</enableSearch>
+    <enableSharing>true</enableSharing>
+    <enableStreamingApi>true</enableStreamingApi>
+    <label>営業所</label>
+    <nameField>
+        <label>営業所名</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>営業所</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+</CustomObject>
